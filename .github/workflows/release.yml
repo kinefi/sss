@@ -1,0 +1,25 @@
+name: Release Plugin Zip
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build kinefi-sss.zip
+        run: |
+          mkdir -p build/kinefi-sss
+          cp -r kinefi-sss.php uninstall.php LICENSE README.md CHANGELOG.md includes assets build/kinefi-sss/
+          cd build && zip -r ../kinefi-sss.zip kinefi-sss
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: kinefi-sss.zip
+          generate_release_notes: true
