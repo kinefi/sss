@@ -18,10 +18,35 @@
 }
 
 .kinefi-sss-search-box {
-	position: relative;
 	flex: 1 1 280px;
 	display: flex;
 	align-items: center;
+}
+
+.kinefi-sss-search-field {
+	position: relative;
+	flex: 1;
+	display: flex;
+	align-items: center;
+}
+
+/* Temalar düğme ve kutulara "display" verse de gizli öğeler gizli kalsın. */
+.kinefi-sss-wrapper [hidden] {
+	display: none !important;
+}
+
+/* Kendi temizleme düğmemiz var; tarayıcınınki üst üste binmesin. */
+.kinefi-sss-search-input::-webkit-search-cancel-button {
+	display: none;
+}
+
+.kinefi-sss-wrapper .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 .kinefi-sss-search-input {

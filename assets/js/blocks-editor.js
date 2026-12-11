@@ -2,67 +2,53 @@
 	'use strict';
 
 	var el = wp.element.createElement;
-	var registerBlockType = wp.blocks.registerBlockType;
-	var InspectorControls = wp.blockEditor.InspectorControls;
-	var PanelBody = wp.components.PanelBody;
-	var SelectControl = wp.components.SelectControl;
-	var ToggleControl = wp.components.ToggleControl;
-	var ServerSideRender = wp.serverSideRender;
+	var data = window.kinefiSssBlockData || { categories: [], defaults: {}, i18n: {} };
 
-	var categories = (window.kinefiSssBlockData && window.kinefiSssBlockData.categories) || [
-		{ label: 'Tüm Kategoriler', value: '' }
-	];
-
-	registerBlockType('kinefi-sss/liste', {
-		title: 'SSS & Merak Edilenler',
-		description: 'Kategorilere ayrılmış, canlı aramalı Sıkça Sorulan Sorular akordeon listesi.',
-		icon: 'editor-help',
-		category: 'widgets',
-		attributes: {
-			category: { type: 'string', default: '' },
-			showSearch: { type: 'boolean', default: true },
-			expandAll: { type: 'boolean', default: true }
-		},
+	wp.blocks.registerBlockType('kinefi-sss/liste', {
 		edit: function (props) {
 			var attrs = props.attributes;
+			var blockProps = wp.blockEditor.useBlockProps();
+
+			// Öznitelik ayarlanmamışsa anahtar genel ayarı gösterir.
+			function toggle(name) {
+				return el(wp.components.ToggleControl, {
+					label: data.i18n[name],
+					checked: attrs[name] === undefined ? !!data.defaults[name] : attrs[name],
+					onChange: function (value) {
+						var next = {};
+						next[name] = value;
+						props.setAttributes(next);
+					}
+				});
+			}
 
 			return el(
-				wp.element.Fragment,
-				null,
+				'div',
+				blockProps,
 				el(
-					InspectorControls,
+					wp.blockEditor.InspectorControls,
 					null,
 					el(
-						PanelBody,
-						{ title: 'SSS Görünüm Ayarları', initialOpen: true },
-						el(SelectControl, {
-							label: 'Bölüm Filtresi',
+						wp.components.PanelBody,
+						{ title: data.i18n.panel, initialOpen: true },
+						el(wp.components.SelectControl, {
+							label: data.i18n.category,
 							value: attrs.category,
-							options: categories,
-							onChange: function (val) {
-								props.setAttributes({ category: val });
+							options: data.categories,
+							onChange: function (value) {
+								props.setAttributes({ category: value });
 							}
 						}),
-						el(ToggleControl, {
-							label: 'Canlı Arama Kutusunu Göster',
-							checked: !!attrs.showSearch,
-							onChange: function (val) {
-								props.setAttributes({ showSearch: val });
-							}
-						}),
-						el(ToggleControl, {
-							label: 'Tümünü Aç/Kapat Düğmesini Göster',
-							checked: !!attrs.expandAll,
-							onChange: function (val) {
-								props.setAttributes({ expandAll: val });
-							}
-						})
+						toggle('showSearch'),
+						toggle('expandAll')
 					)
 				),
-				el(ServerSideRender, {
-					block: 'kinefi-sss/liste',
-					attributes: attrs
-				})
+				// Disabled: önizlemeye tıklamak form öğelerine değil bloğa odaklansın.
+				el(
+					wp.components.Disabled,
+					null,
+					el(wp.serverSideRender, { block: 'kinefi-sss/liste', attributes: attrs })
+				)
 			);
 		},
 		save: function () {

@@ -1,7 +1,28 @@
 (function ($) {
 	'use strict';
 
+	var i18n = window.kinefiSssAdmin || {};
+
 	$(function () {
+		// Silme ve içe aktarma onayları.
+		$('form[data-confirm]').on('submit', function (e) {
+			if (!window.confirm($(this).attr('data-confirm'))) {
+				e.preventDefault();
+			}
+		});
+
+		// Boş cevap sunucuya gitmeden uyarılır; yazılanlar kaybolmaz.
+		$('#kinefi_sss_answer_editor').closest('form').on('submit', function (e) {
+			if (window.tinymce) {
+				window.tinymce.triggerSave();
+			}
+			var html = $('#kinefi_sss_answer_editor').val();
+			if (!/<img/i.test(html) && !$.trim(html.replace(/<[^>]*>|&nbsp;/g, ''))) {
+				e.preventDefault();
+				window.alert(i18n.answerRequired);
+			}
+		});
+
 		var $preview = $('#kinefi-sss-live-cat-preview');
 		var $titleInput = $('#kinefi-cat-title');
 		var $descInput = $('#kinefi-cat-desc');
@@ -15,7 +36,7 @@
 			if (!$preview.length) {
 				return;
 			}
-			var titleVal = $.trim($titleInput.val()) || 'ÖRNEK BÖLÜM BAŞLIĞI';
+			var titleVal = $.trim($titleInput.val()) || i18n.sampleTitle;
 			var descVal = $.trim($descInput.val());
 			var accentVal = $.trim($accentInput.val()) || $accentInput.data('default-color') || '#e65100';
 			var bgVal = $.trim($bgInput.val()) || $bgInput.data('default-color') || '#f7f5f0';
@@ -65,8 +86,8 @@
 				return;
 			}
 			mediaFrame = wp.media({
-				title: 'Bölüm Görseli Seç',
-				button: { text: 'Görseli Kullan' },
+				title: i18n.mediaTitle,
+				button: { text: i18n.mediaButton },
 				multiple: false
 			});
 			mediaFrame.on('select', function () {

@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "kinefi-sss/liste",
+	"title": "SSS & Merak Edilenler",
+	"description": "Kategorilere ayrılmış, canlı aramalı Sıkça Sorulan Sorular akordeon listesi.",
+	"category": "widgets",
+	"icon": "editor-help",
+	"textdomain": "kinefi-sss",
+	"attributes": {
+		"category": { "type": "string", "default": "" },
+		"showSearch": { "type": "boolean" },
+		"expandAll": { "type": "boolean" }
+	},
+	"supports": { "html": false },
+	"editorScript": "kinefi-sss-blocks-editor",
+	"editorStyle": "kinefi-sss-frontend"
+}

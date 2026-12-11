@@ -1,17 +1,18 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/usr/bin/env sh
+# Runs the whole test suite locally: sh tests/run.sh
+set -e
+cd "$(dirname "$0")/.."
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+echo "== PHP lint =="
+find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l >/dev/null
 
-echo "1) PHP lint..."
-find "$ROOT_DIR" -name "*.php" -print0 | xargs -0 -n1 php -l
+echo "== JS syntax =="
+for f in assets/js/*.js tests/*.js; do node --check "$f"; done
 
-echo "2) JS syntax check..."
-if command -v node >/dev/null 2>&1; then
-  node --check "$ROOT_DIR/assets/js/frontend.js"
-  node --check "$ROOT_DIR/assets/js/blocks-editor.js"
-  node --check "$ROOT_DIR/assets/js/admin.js"
-fi
+echo "== PHP tests =="
+for f in tests/test_*.php; do echo "-- $f"; php "$f"; done
 
-echo "3) Running unit tests..."
-php "$ROOT_DIR/tests/test_sss.php"
+echo "== JS tests =="
+node tests/frontend.test.js
+
+echo "All tests passed."

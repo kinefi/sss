@@ -85,7 +85,7 @@ function __( string $text, string $domain = 'default' ): string {
 }
 
 function wp_kses_post( string $data ): string {
-	return strip_tags( $data, '<p><br><strong><em><b><i><ul><ol><li><a><code><h3><h4><blockquote>' );
+	return strip_tags( $data, '<p><br><strong><em><b><i><ul><ol><li><a><code><h3><h4><blockquote><img>' );
 }
 
 function wp_strip_all_tags( string $text ): string {
@@ -120,3 +120,7 @@ function wp_enqueue_script( string $handle ): void {}
 function wp_register_style( string $handle, string $src, array $deps = array(), string|bool $ver = false ): void {}
 function wp_register_script( string $handle, string $src, array $deps = array(), string|bool $ver = false, bool $in_footer = false ): void {}
 function wp_add_inline_style( string $handle, string $data ): void {}
+function wp_localize_script( string $handle, string $name, array $data ): void {}
+function is_singular(): bool {
+	return true;
+}

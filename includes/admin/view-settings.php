@@ -1,0 +1,108 @@
+<?php
+declare(strict_types=1);
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Ayarlar sekmesi.
+ *
+ * @param array<string, mixed> $settings Ayarlar.
+ */
+function kinefi_sss_view_settings( array $settings ): void {
+	?>
+	<div class="kinefi-sss-card" style="max-width: 760px;">
+		<h2><?php esc_html_e( 'Genel Görünüm ve Davranış Ayarları', 'kinefi-sss' ); ?></h2>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<?php wp_nonce_field( 'kinefi_sss_admin_save_settings' ); ?>
+			<input type="hidden" name="action" value="kinefi_sss_save_settings" />
+
+			<table class="form-table">
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Sayfa İçi Canlı Arama', 'kinefi-sss' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="settings[enable_search]" value="1" <?php checked( ! empty( $settings['enable_search'] ) ); ?> />
+							<?php esc_html_e( 'SSS listesinin üstünde anlık arama kutusu göster', 'kinefi-sss' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Arama Kutusu Yer Tutucusu', 'kinefi-sss' ); ?></th>
+					<td>
+						<input type="text" name="settings[search_placeholder]" class="regular-text" value="<?php echo esc_attr( (string) $settings['search_placeholder'] ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Tümünü Aç / Kapat Düğmesi', 'kinefi-sss' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="settings[enable_expand_all]" value="1" <?php checked( ! empty( $settings['enable_expand_all'] ) ); ?> />
+							<?php esc_html_e( 'Tüm soruları tek tıkla açıp kapatma düğmesini göster', 'kinefi-sss' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Tek Açık Soru Modu', 'kinefi-sss' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="settings[single_open_mode]" value="1" <?php checked( ! empty( $settings['single_open_mode'] ) ); ?> />
+							<?php esc_html_e( 'Bir soru açıldığında diğer açık soruyu otomatik kapat', 'kinefi-sss' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Doğrudan Soru Bağlantısı (#slug)', 'kinefi-sss' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="settings[enable_deep_link]" value="1" <?php checked( ! empty( $settings['enable_deep_link'] ) ); ?> />
+							<?php esc_html_e( 'Soru açıldığında URL adresine #soru-adi ekle ve bağlantıyla gelindiğinde soruyu otomatik aç', 'kinefi-sss' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'FAQPage JSON-LD', 'kinefi-sss' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="settings[enable_schema]" value="1" <?php checked( ! empty( $settings['enable_schema'] ) ); ?> />
+							<?php esc_html_e( 'Arama motorlarının içeriği anlaması için FAQPage yapılandırılmış verisi ekle (Google, Mayıs 2026\'dan beri SSS zengin sonucu göstermiyor)', 'kinefi-sss' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Varsayılan Vurgu Rengi', 'kinefi-sss' ); ?></th>
+					<td>
+						<input type="text" name="settings[accent_color]" class="kinefi-color-field" data-default-color="<?php echo esc_attr( kinefi_sss_default_settings()['accent_color'] ); ?>" value="<?php echo esc_attr( (string) $settings['accent_color'] ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Varsayılan Bölüm Başlığı Arka Planı', 'kinefi-sss' ); ?></th>
+					<td>
+						<input type="text" name="settings[category_bg_color]" class="kinefi-color-field" data-default-color="<?php echo esc_attr( kinefi_sss_default_settings()['category_bg_color'] ); ?>" value="<?php echo esc_attr( (string) $settings['category_bg_color'] ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Çerçeve Rengi', 'kinefi-sss' ); ?></th>
+					<td>
+						<input type="text" name="settings[border_color]" class="kinefi-color-field" data-default-color="<?php echo esc_attr( kinefi_sss_default_settings()['border_color'] ); ?>" value="<?php echo esc_attr( (string) $settings['border_color'] ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Kaldırma İşlemi', 'kinefi-sss' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="settings[delete_on_uninstall]" value="1" <?php checked( ! empty( $settings['delete_on_uninstall'] ) ); ?> />
+							<?php esc_html_e( 'Eklenti tamamen silindiğinde tüm SSS kayıtlarını veritabanından temizle', 'kinefi-sss' ); ?>
+						</label>
+					</td>
+				</tr>
+			</table>
+
+			<p>
+				<button type="submit" class="button button-primary"><?php esc_html_e( 'Ayarları Kaydet', 'kinefi-sss' ); ?></button>
+			</p>
+		</form>
+	</div>
+	<?php
+}

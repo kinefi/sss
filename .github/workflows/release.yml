@@ -1,4 +1,7 @@
-name: Release Plugin Zip
+name: Release
+
+# Publishes a GitHub release with an installable plugin zip whenever a version tag (v1.1.0, v1.2.0, ...) is pushed.
+#   git tag v1.1.0 && git push origin v1.1.0
 
 on:
   push:
@@ -9,17 +12,63 @@ permissions:
   contents: write
 
 jobs:
-  build-release:
+  release:
+    name: Build zip and publish release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Build kinefi-sss.zip
-        run: |
-          mkdir -p build/kinefi-sss
-          cp -r kinefi-sss.php uninstall.php LICENSE README.md CHANGELOG.md includes assets build/kinefi-sss/
-          cd build && zip -r ../kinefi-sss.zip kinefi-sss
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+      - uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
         with:
-          files: kinefi-sss.zip
-          generate_release_notes: true
+          php-version: '8.5'
+          coverage: none
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Verify tag matches the plugin version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          HEADER_VER="$(grep -m1 -E '^\s*\*\s*Version:' kinefi-sss.php | sed -E 's/.*Version:\s*//; s/\s+$//')"
+          CONST_VER="$(grep -m1 "define( 'KINEFI_SSS_VERSION'" kinefi-sss.php | sed -E "s/.*'KINEFI_SSS_VERSION', '([^']+)'.*/\1/")"
+          echo "tag=$TAG header=$HEADER_VER constant=$CONST_VER"
+          if [ "$TAG" != "$HEADER_VER" ] || [ "$TAG" != "$CONST_VER" ]; then
+            echo "::error::Tag v$TAG does not match the plugin header ($HEADER_VER) / KINEFI_SSS_VERSION ($CONST_VER)."
+            exit 1
+          fi
+          grep -q "^## \[\?$TAG" CHANGELOG.md || { echo "::error::CHANGELOG.md has no entry for $TAG."; exit 1; }
+
+      - name: Run the test suite
+        run: sh tests/run.sh
+
+      - name: Build plugin zip
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          # Whitelist: only the files WordPress needs at runtime (plus docs). Anything new in the repo stays out of the zip.
+          mkdir -p build/kinefi-sss
+          cp kinefi-sss.php uninstall.php LICENSE README.md CHANGELOG.md build/kinefi-sss/
+          cp -r includes assets blocks languages build/kinefi-sss/
+          (cd build && zip -r "../kinefi-sss-${VERSION}.zip" kinefi-sss)
+          unzip -l "kinefi-sss-${VERSION}.zip" | tail -n 20
+
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          awk -v v="$VERSION" '
+            $0 ~ "^## \\[?" v "\\]?" { found=1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          test -s release-notes.md || echo "Release $VERSION" > release-notes.md
+          cat release-notes.md
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "kinefi-sss-${VERSION}.zip" \
+            --title "SSS & Merak Edilenler ${VERSION}" \
+            --notes-file release-notes.md

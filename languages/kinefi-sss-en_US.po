@@ -1,0 +1,412 @@
+# SSS & Merak Edilenler — English (United States) translation. Source language: Turkish.
+msgid ""
+msgstr ""
+"Project-Id-Version: SSS & Merak Edilenler\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: includes/assets.php:53
+#, php-format
+msgid "%d sonuç"
+msgstr "%d results"
+
+#: includes/admin/view-settings.php:32
+msgid "Arama Kutusu Yer Tutucusu"
+msgstr "Search box placeholder"
+
+#: includes/admin/view-settings.php:69
+msgid "Arama motorlarının içeriği anlaması için FAQPage yapılandırılmış verisi ekle (Google, Mayıs 2026'dan beri SSS zengin sonucu göstermiyor)"
+msgstr "Add FAQPage structured data so search engines understand the content (Google has not shown FAQ rich results since May 2026)"
+
+#: includes/render.php:48
+msgid "Aramanızla eşleşen bir soru bulunamadı."
+msgstr "No question matches your search."
+
+#: includes/render.php:111
+msgid "Aramayı temizle"
+msgstr "Clear search"
+
+#: includes/admin/view-categories.php:147
+msgid "Arka Plan"
+msgstr "Background"
+
+#: includes/admin/view-settings.php:103
+msgid "Ayarları Kaydet"
+msgstr "Save settings"
+
+#: includes/admin/view-categories.php:121
+msgid "Başlık & Bölüm Slug"
+msgstr "Title & section slug"
+
+#: includes/admin/view-settings.php:51
+msgid "Bir soru açıldığında diğer açık soruyu otomatik kapat"
+msgstr "Close the open question when another one is opened"
+
+#: includes/admin/view-categories.php:66
+msgid "Boş bırakılırsa Genel Ayarlar sekmesindeki varsayılan renkler kullanılır. Her bölüm için farklı renk seçebilirsiniz."
+msgstr "Leave empty to use the default colours from the settings tab. Each section can have its own colour."
+
+#: includes/admin/page.php:27
+msgid "Bu bölümü silmek istediğinize emin misiniz?"
+msgstr "Are you sure you want to delete this section?"
+
+#: includes/admin/actions.php:17
+msgid "Bu işlem için yetkiniz bulunmuyor."
+msgstr "You are not allowed to do this."
+
+#: includes/admin/view-items.php:137
+msgid "Bu soruyu silmek istediğinize emin misiniz?"
+msgstr "Are you sure you want to delete this question?"
+
+#: includes/admin/view-items.php:109
+msgid "Bölüm"
+msgstr "Section"
+
+#: includes/admin/view-items.php:44
+msgid "Bölüm / Kategori"
+msgstr "Section / category"
+
+#: includes/admin/view-categories.php:70
+msgid "Bölüm Ayrım Görseli / İkonu"
+msgstr "Section divider image / icon"
+
+#: includes/admin/view-categories.php:51
+msgid "Bölüm Açıklaması (İsteğe Bağlı)"
+msgstr "Section description (optional)"
+
+#: includes/admin/view-categories.php:61
+msgid "Bölüm Başlık Arka Planı"
+msgstr "Section header background"
+
+#: includes/admin/view-categories.php:46
+msgid "Bölüm Başlığı"
+msgstr "Section title"
+
+#: includes/blocks.php:63
+msgid "Bölüm Filtresi"
+msgstr "Section filter"
+
+#: includes/admin/menu.php:36
+msgid "Bölüm Görseli Seç"
+msgstr "Choose section image"
+
+#: includes/admin/view-categories.php:57
+msgid "Bölüm Vurgu Rengi"
+msgstr "Section accent colour"
+
+#: includes/admin/view-categories.php:52
+msgid "Bölüm başlığının altında görünecek kısa açıklama..."
+msgstr "Short description shown below the section title..."
+
+#: includes/admin/page.php:78
+msgid "Bölümler (Renk & Görsel)"
+msgstr "Sections (colour & image)"
+
+#: includes/admin/view-categories.php:39
+msgid "Bölümü Düzenle"
+msgstr "Edit section"
+
+#: includes/admin/view-categories.php:105
+msgid "Bölümü Ekle"
+msgstr "Add section"
+
+#: includes/admin/view-categories.php:105
+msgid "Bölümü Güncelle"
+msgstr "Update section"
+
+#: includes/blocks.php:64
+msgid "Canlı Arama Kutusunu Göster"
+msgstr "Show live search box"
+
+#: includes/admin/view-categories.php:83
+msgid "Canlı Bölüm Başlığı Önizlemesi"
+msgstr "Live section header preview"
+
+#: includes/admin/view-items.php:60
+msgid "Cevap"
+msgstr "Answer"
+
+#: includes/admin/page.php:41
+msgid "Değişiklikler kaydedildi."
+msgstr "Changes saved."
+
+#: includes/admin/view-settings.php:56
+msgid "Doğrudan Soru Bağlantısı (#slug)"
+msgstr "Direct question links (#slug)"
+
+#: includes/admin/view-categories.php:151 includes/admin/view-items.php:135
+msgid "Düzenle"
+msgstr "Edit"
+
+#: includes/admin/view-import-export.php:17
+msgid "Dışa Aktar (Yedek Al)"
+msgstr "Export (back up)"
+
+#: includes/admin/view-settings.php:96
+msgid "Eklenti tamamen silindiğinde tüm SSS kayıtlarını veritabanından temizle"
+msgstr "Remove all FAQ records from the database when the plugin is deleted"
+
+#: includes/admin/view-settings.php:65
+msgid "FAQPage JSON-LD"
+msgstr "FAQPage JSON-LD"
+
+#: includes/admin/view-settings.php:16
+msgid "Genel Görünüm ve Davranış Ayarları"
+msgstr "Appearance and behaviour settings"
+
+#: includes/admin/page.php:46
+msgid "Geçersiz JSON yapısı; mevcut veriler değiştirilmedi."
+msgstr "Invalid JSON structure; existing data was not changed."
+
+#: includes/admin/view-categories.php:120
+msgid "Görsel"
+msgstr "Image"
+
+#: includes/admin/view-categories.php:73
+msgid "Görseli Kaldır"
+msgstr "Remove image"
+
+#: includes/admin/menu.php:37
+msgid "Görseli Kullan"
+msgstr "Use image"
+
+#: includes/admin/page.php:79
+msgid "Görünüm & Arama Ayarları"
+msgstr "Appearance & search settings"
+
+#: includes/admin/view-import-export.php:24
+msgid "Hazırladığınız veya yedeklediğiniz JSON verisini yapıştırarak toplu olarak içeri aktarabilirsiniz. Mevcut verilerin üzerine yazılır."
+msgstr "Paste prepared or backed-up JSON to import it in bulk. Existing data is overwritten."
+
+#: includes/admin/view-items.php:102
+msgid "Henüz soru eklenmemiş."
+msgstr "No questions yet."
+
+#: includes/admin/view-import-export.php:30
+msgid "JSON Verisini İçe Aktar"
+msgstr "Import JSON data"
+
+#: includes/admin/view-settings.php:92
+msgid "Kaldırma İşlemi"
+msgstr "Uninstall"
+
+#: includes/blocks.php:27
+msgid "Kategorilere ayrılmış, canlı aramalı Sıkça Sorulan Sorular akordeon listesi."
+msgstr "Categorised FAQ accordion with live search."
+
+#: includes/admin/page.php:47
+msgid "Kaydedilmedi: zorunlu alanları doldurun."
+msgstr "Not saved: please fill in the required fields."
+
+#: includes/admin/page.php:42
+msgid "Kayıt silindi."
+msgstr "Record deleted."
+
+#: includes/admin/view-items.php:100
+msgid "Kayıtlı Sorular"
+msgstr "Saved questions"
+
+#: includes/admin/menu.php:38
+msgid "Lütfen bir cevap yazın."
+msgstr "Please write an answer."
+
+#: includes/admin/menu.php:14
+msgid "Merak Edilenler"
+msgstr "FAQ"
+
+#: includes/admin/page.php:95
+msgid "Merak Edilenler & Sıkça Sorulan Sorular"
+msgstr "Frequently Asked Questions"
+
+#: includes/admin/menu.php:13
+msgid "Merak Edilenler (SSS)"
+msgstr "Frequently Asked Questions (FAQ)"
+
+#: includes/render.php:94
+msgid "Merak ettiklerinizi arayın..."
+msgstr "Search the questions..."
+
+#: includes/admin/view-categories.php:115
+msgid "Mevcut Bölümler"
+msgstr "Existing sections"
+
+#: includes/admin/view-import-export.php:25
+msgid "Mevcut tüm bölümler ve sorular bu JSON verisiyle değiştirilecek. Devam edilsin mi?"
+msgstr "All current sections and questions will be replaced by this JSON data. Continue?"
+
+#: includes/admin/view-categories.php:72
+msgid "Ortam Kütüphanesinden Seç"
+msgstr "Choose from Media Library"
+
+#: includes/admin/view-categories.php:122
+msgid "Renkler"
+msgstr "Colours"
+
+#: includes/blocks.php:26
+msgid "SSS & Merak Edilenler"
+msgstr "FAQ"
+
+#: includes/blocks.php:62
+msgid "SSS Görünüm Ayarları"
+msgstr "FAQ display settings"
+
+#: includes/admin/view-settings.php:27
+msgid "SSS listesinin üstünde anlık arama kutusu göster"
+msgstr "Show a live search box above the FAQ list"
+
+#: includes/admin/view-items.php:83
+msgid "Sayfa açıldığında açık gelsin"
+msgstr "Open when the page loads"
+
+#: includes/admin/view-settings.php:23
+msgid "Sayfa İçi Canlı Arama"
+msgstr "Live in-page search"
+
+#: includes/admin/page.php:97
+msgid "Sayfanıza eklemek için blok düzenleyicide \"SSS & Merak Edilenler\" Gutenberg bloğunu ekleyebilirsiniz. Sağ kenar çubuğundan tek bir bölüm seçebilir veya arama/açma ayarlarını özelleştirebilirsiniz."
+msgstr "To add it to a page, insert the \"FAQ\" block in the block editor. In the sidebar you can pick a single section or adjust the search and expand settings."
+
+#: includes/admin/view-categories.php:158 includes/admin/view-items.php:141
+msgid "Sil"
+msgstr "Delete"
+
+#: includes/admin/view-items.php:55 includes/admin/view-items.php:108
+msgid "Soru"
+msgstr "Question"
+
+#: includes/admin/view-settings.php:60
+msgid "Soru açıldığında URL adresine #soru-adi ekle ve bağlantıyla gelindiğinde soruyu otomatik aç"
+msgstr "Add #question-slug to the URL when a question is opened, and open it when visiting such a link"
+
+#: includes/admin/page.php:77
+msgid "Sorular & Cevaplar"
+msgstr "Questions & answers"
+
+#: includes/render.php:101
+msgid "Sorularda ara"
+msgstr "Search the questions"
+
+#: includes/admin/view-items.php:37
+msgid "Soruyu Düzenle"
+msgstr "Edit question"
+
+#: includes/admin/view-items.php:90
+msgid "Soruyu Ekle"
+msgstr "Add question"
+
+#: includes/admin/view-items.php:90
+msgid "Soruyu Güncelle"
+msgstr "Update question"
+
+#: includes/admin/view-categories.php:119 includes/admin/view-items.php:107
+msgid "Sıra"
+msgstr "Order"
+
+#: includes/admin/view-categories.php:77 includes/admin/view-items.php:77
+msgid "Sıra No"
+msgstr "Order number"
+
+#: includes/admin/view-settings.php:47
+msgid "Tek Açık Soru Modu"
+msgstr "Single open question mode"
+
+#: includes/blocks.php:40
+msgid "Tüm Kategoriler"
+msgstr "All categories"
+
+#: includes/admin/view-import-export.php:18
+msgid "Tüm bölümlerinizi, renklerinizi, görsel adreslerinizi ve soru-cevaplarınızı JSON olarak kopyalayıp yedekleyebilirsiniz."
+msgstr "Copy all sections, colours, image URLs and questions as JSON to back them up."
+
+#: includes/admin/view-settings.php:42
+msgid "Tüm soruları tek tıkla açıp kapatma düğmesini göster"
+msgstr "Show a button that opens or closes all questions"
+
+#: includes/assets.php:50 includes/render.php:120
+msgid "Tümünü Aç"
+msgstr "Expand all"
+
+#: includes/admin/view-settings.php:38
+msgid "Tümünü Aç / Kapat Düğmesi"
+msgstr "Expand / collapse all button"
+
+#: includes/blocks.php:65
+msgid "Tümünü Aç/Kapat Düğmesini Göster"
+msgstr "Show expand/collapse all button"
+
+#: includes/assets.php:51
+msgid "Tümünü Kapat"
+msgstr "Collapse all"
+
+#: includes/admin/view-settings.php:80
+msgid "Varsayılan Bölüm Başlığı Arka Planı"
+msgstr "Default section header background"
+
+#: includes/admin/view-settings.php:74
+msgid "Varsayılan Vurgu Rengi"
+msgstr "Default accent colour"
+
+#: includes/admin/view-categories.php:108 includes/admin/view-items.php:93
+msgid "Vazgeç"
+msgstr "Cancel"
+
+#: includes/admin/page.php:43
+msgid "Veriler başarıyla içe aktarıldı."
+msgstr "Data imported."
+
+#: includes/admin/page.php:45
+#, php-format
+msgid "Veriler içe aktarıldı; eksik alanlı %d kayıt atlandı."
+msgstr "Data imported; %d records with missing fields were skipped."
+
+#: includes/admin/view-categories.php:146
+msgid "Vurgu Rengi"
+msgstr "Accent colour"
+
+#: includes/admin/view-categories.php:39
+msgid "Yeni Bölüm Ekle"
+msgstr "Add new section"
+
+#: includes/admin/view-items.php:37
+msgid "Yeni Soru-Cevap Ekle"
+msgstr "Add new question"
+
+#: includes/admin/view-settings.php:86
+msgid "Çerçeve Rengi"
+msgstr "Border colour"
+
+#: includes/admin/menu.php:35 includes/admin/view-categories.php:94
+msgid "ÖRNEK BÖLÜM BAŞLIĞI"
+msgstr "SAMPLE SECTION TITLE"
+
+#: includes/admin/view-categories.php:47
+msgid "Örn: KONSERLER VE TURNE SÜRECİ"
+msgstr "E.g. CONCERTS AND TOURING"
+
+#: includes/admin/view-items.php:56
+msgid "Örn: Konser biletlerini nereden alabiliriz?"
+msgstr "E.g. Where can we buy concert tickets?"
+
+#: includes/admin/page.php:80
+msgid "İçe / Dışa Aktar (JSON)"
+msgstr "Import / export (JSON)"
+
+#: includes/admin/view-import-export.php:23
+msgid "İçe Aktar (JSON Yükle)"
+msgstr "Import (load JSON)"
+
+#: includes/admin/view-import-export.php:28
+msgid "İçe aktarılacak JSON"
+msgstr "JSON to import"
+
+#: includes/admin/page.php:32
+#, php-format
+msgid "İçindeki %1$d soru \"%2$s\" bölümüne taşınacak."
+msgstr "Its %1$d questions will move to the \"%2$s\" section."
+
+#: includes/admin/view-categories.php:123 includes/admin/view-items.php:110
+msgid "İşlemler"
+msgstr "Actions"

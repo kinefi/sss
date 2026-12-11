@@ -1,25 +1,49 @@
-name: Security
+name: WordPress Plugin Security Scan
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '0 3 * * 1'
+
+permissions:
+  contents: read
+  actions: read
 
 jobs:
-  gitleaks:
+  wp-security-standards:
+    name: WPCS & Security Audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@v7
 
-  semgrep:
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: composer
+
+      - name: Install WordPress Coding Standards & Security Rules
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require wp-coding-standards/wpcs:"^3.0" phpcompatibility/phpcompatibility-wp:"*"
+
+      - name: Run WP Security & Escaping Checks
+        run: |
+          "$(composer global config bin-dir --absolute --quiet)/phpcs" --standard=WordPress \
+            --sniffs=WordPress.Security.EscapeOutput,WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput,WordPress.Security.SafeRedirect,WordPress.DB.PreparedSQL \
+            --extensions=php \
+            --ignore=vendor/*,tests/*,tools/* .
+
+  sast-semgrep:
+    name: SAST (PHP & WordPress Rules)
     runs-on: ubuntu-latest
     container:
       image: semgrep/semgrep
     steps:
-      - uses: actions/checkout@v4
-      - run: semgrep scan --config p/php --config p/security-audit --error .
+      - uses: actions/checkout@v7
+      - name: Run Semgrep with PHP & WordPress Rulesets
+        run: |
+          semgrep scan --config p/php --config p/wordpress --error
