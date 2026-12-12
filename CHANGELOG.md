@@ -28,8 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Uninstall cleans every site of a multisite network when data removal is enabled.
 
 ### Added
+- Optional "Have another question?" box below the list, linking to your contact page (set the URL in the settings).
 - English (en_US) translation and Turkish README.
-- WordPress security sniffs in CI and a tag/version check on release; gitleaks removed.
+- WordPress security sniffs and a Gitleaks CLI secret scan in CI (no licence token needed); tag/version check on release.
 
 ## [1.0.0] - 2026-12-10
 

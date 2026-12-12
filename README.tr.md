@@ -16,6 +16,7 @@ Kategorilere ayrılmış Sıkça Sorulan Soruları ("Merak Edilenler") yönetmek
 - **Sayfa içi canlı arama:** Türkçe karakterlere duyarlı arama, sonuç sayacı ve "Tümünü Aç/Kapat".
 - **Gutenberg bloğu (`kinefi-sss/liste`):** Bölüm filtresi, arama kutusu ve toplu açma ayarları. Bir blokta değiştirilmeyen ayarlar genel ayarları izler.
 - **`FAQPage` JSON-LD:** Tekil yazı veya sayfada gösterilen sorular için yapılandırılmış veri. Google, Mayıs 2026'dan beri SSS zengin sonucu göstermiyor; veri yalnızca içeriğin anlaşılmasına yardımcı olur.
+- **İletişim kutusu:** listenin altında iletişim sayfasına bağlantı veren isteğe bağlı "Başka sorunuz mu var?" kutusu.
 - **Diller:** Türkçe (kaynak) ve İngilizce.
 
 ## Geliştirme ve testler
@@ -29,7 +30,3 @@ sh tests/run.sh
 ```sh
 php tools/extract-strings.php && python3 tools/build-catalog.py
 ```
-
-## Lisans
-
-[GNU General Public License v3.0](LICENSE)

@@ -122,4 +122,14 @@ $rows = kinefi_sss_upsert( array( array( 'id' => 'k', 'slug' => 'eski', 'questio
 assert_true( 'eski' === $rows[0]['slug'] && 'b' === $rows[0]['question'], 'Duzenleme baglantiyi korumali' );
 assert_true( 2 === count( kinefi_sss_upsert( $rows, '', array( 'question' => 'c' ), 'faq_' ) ), 'Yeni kayit eklenmeli' );
 
+// 12. İletişim kutusu: adres yoksa çizilmez, varsa bağlantı ve varsayılan metinler gelir.
+kinefi_sss_save_data( $two );
+assert_true( ! str_contains( kinefi_sss_render_faq(), 'kinefi-sss-contact' ), 'Adres bos iken iletisim kutusu olmamali' );
+$clean = kinefi_sss_sanitize_settings( array( 'contact_url' => 'javascript:alert(1)', 'contact_title' => '', 'contact_button' => '' ) );
+assert_true( '' === $clean['contact_url'] && 'Bize Ulaşın' === $clean['contact_button'], 'Gecersiz adres ve bos metin temizlenmeli' );
+update_option( KINEFI_SSS_OPT_SETTINGS, array_merge( kinefi_sss_default_settings(), array( 'contact_url' => 'https://example.org/iletisim' ) ) );
+$html = kinefi_sss_render_faq();
+assert_true( str_contains( $html, 'href="https://example.org/iletisim"' ) && str_contains( $html, 'Başka sorunuz mu var?' ), 'Iletisim kutusu cizilmeli' );
+delete_option( KINEFI_SSS_OPT_SETTINGS );
+
 echo "All kinefi-sss PHP tests passed.\n";

@@ -89,6 +89,15 @@ function kinefi_sss_view_settings( array $settings ): void {
 					</td>
 				</tr>
 				<tr>
+					<th scope="row"><?php esc_html_e( 'Başka Sorunuz Var Mı? Bağlantısı', 'kinefi-sss' ); ?></th>
+					<td>
+						<p><input type="url" name="settings[contact_url]" class="regular-text" value="<?php echo esc_attr( (string) $settings['contact_url'] ); ?>" placeholder="https://.../iletisim" aria-label="<?php esc_attr_e( 'İletişim sayfası adresi', 'kinefi-sss' ); ?>" /></p>
+						<p><input type="text" name="settings[contact_title]" class="regular-text" maxlength="120" value="<?php echo esc_attr( (string) $settings['contact_title'] ); ?>" aria-label="<?php esc_attr_e( 'Kutu başlığı', 'kinefi-sss' ); ?>" /></p>
+						<p><input type="text" name="settings[contact_button]" class="regular-text" maxlength="60" value="<?php echo esc_attr( (string) $settings['contact_button'] ); ?>" aria-label="<?php esc_attr_e( 'Düğme yazısı', 'kinefi-sss' ); ?>" /></p>
+						<p class="description"><?php esc_html_e( 'Listenin altında iletişim sayfasına bağlantı veren bir kutu gösterir. Adres boşsa kutu görünmez.', 'kinefi-sss' ); ?></p>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><?php esc_html_e( 'Kaldırma İşlemi', 'kinefi-sss' ); ?></th>
 					<td>
 						<label>

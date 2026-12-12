@@ -101,4 +101,11 @@ T = {
     'İçe aktarılacak JSON': 'JSON to import',
     'İçindeki %1$d soru "%2$s" bölümüne taşınacak.': 'Its %1$d questions will move to the "%2$s" section.',
     'İşlemler': 'Actions',
+    'Başka sorunuz mu var?': 'Have another question?',
+    'Bize Ulaşın': 'Contact us',
+    'Başka Sorunuz Var Mı? Bağlantısı': '"Another question?" link',
+    'İletişim sayfası adresi': 'Contact page URL',
+    'Kutu başlığı': 'Box title',
+    'Düğme yazısı': 'Button label',
+    'Listenin altında iletişim sayfasına bağlantı veren bir kutu gösterir. Adres boşsa kutu görünmez.': 'Shows a box below the list that links to your contact page. Leave the URL empty to hide it.',
 }

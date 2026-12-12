@@ -25,7 +25,7 @@ msgstr "Add FAQPage structured data so search engines understand the content (Go
 msgid "Aramanızla eşleşen bir soru bulunamadı."
 msgstr "No question matches your search."
 
-#: includes/render.php:111
+#: includes/render.php:112
 msgid "Aramayı temizle"
 msgstr "Clear search"
 
@@ -33,9 +33,17 @@ msgstr "Clear search"
 msgid "Arka Plan"
 msgstr "Background"
 
-#: includes/admin/view-settings.php:103
+#: includes/admin/view-settings.php:112
 msgid "Ayarları Kaydet"
 msgstr "Save settings"
+
+#: includes/admin/view-settings.php:92
+msgid "Başka Sorunuz Var Mı? Bağlantısı"
+msgstr "\"Another question?\" link"
+
+#: includes/render.php:142
+msgid "Başka sorunuz mu var?"
+msgstr "Have another question?"
 
 #: includes/admin/view-categories.php:121
 msgid "Başlık & Bölüm Slug"
@@ -44,6 +52,10 @@ msgstr "Title & section slug"
 #: includes/admin/view-settings.php:51
 msgid "Bir soru açıldığında diğer açık soruyu otomatik kapat"
 msgstr "Close the open question when another one is opened"
+
+#: includes/render.php:143
+msgid "Bize Ulaşın"
+msgstr "Contact us"
 
 #: includes/admin/view-categories.php:66
 msgid "Boş bırakılırsa Genel Ayarlar sekmesindeki varsayılan renkler kullanılır. Her bölüm için farklı renk seçebilirsiniz."
@@ -141,11 +153,15 @@ msgstr "Direct question links (#slug)"
 msgid "Düzenle"
 msgstr "Edit"
 
+#: includes/admin/view-settings.php:96
+msgid "Düğme yazısı"
+msgstr "Button label"
+
 #: includes/admin/view-import-export.php:17
 msgid "Dışa Aktar (Yedek Al)"
 msgstr "Export (back up)"
 
-#: includes/admin/view-settings.php:96
+#: includes/admin/view-settings.php:105
 msgid "Eklenti tamamen silindiğinde tüm SSS kayıtlarını veritabanından temizle"
 msgstr "Remove all FAQ records from the database when the plugin is deleted"
 
@@ -189,7 +205,7 @@ msgstr "No questions yet."
 msgid "JSON Verisini İçe Aktar"
 msgstr "Import JSON data"
 
-#: includes/admin/view-settings.php:92
+#: includes/admin/view-settings.php:101
 msgid "Kaldırma İşlemi"
 msgstr "Uninstall"
 
@@ -209,6 +225,14 @@ msgstr "Record deleted."
 msgid "Kayıtlı Sorular"
 msgstr "Saved questions"
 
+#: includes/admin/view-settings.php:95
+msgid "Kutu başlığı"
+msgstr "Box title"
+
+#: includes/admin/view-settings.php:97
+msgid "Listenin altında iletişim sayfasına bağlantı veren bir kutu gösterir. Adres boşsa kutu görünmez."
+msgstr "Shows a box below the list that links to your contact page. Leave the URL empty to hide it."
+
 #: includes/admin/menu.php:38
 msgid "Lütfen bir cevap yazın."
 msgstr "Please write an answer."
@@ -225,7 +249,7 @@ msgstr "Frequently Asked Questions"
 msgid "Merak Edilenler (SSS)"
 msgstr "Frequently Asked Questions (FAQ)"
 
-#: includes/render.php:94
+#: includes/render.php:95
 msgid "Merak ettiklerinizi arayın..."
 msgstr "Search the questions..."
 
@@ -285,7 +309,7 @@ msgstr "Add #question-slug to the URL when a question is opened, and open it whe
 msgid "Sorular & Cevaplar"
 msgstr "Questions & answers"
 
-#: includes/render.php:101
+#: includes/render.php:102
 msgid "Sorularda ara"
 msgstr "Search the questions"
 
@@ -325,7 +349,7 @@ msgstr "Copy all sections, colours, image URLs and questions as JSON to back the
 msgid "Tüm soruları tek tıkla açıp kapatma düğmesini göster"
 msgstr "Show a button that opens or closes all questions"
 
-#: includes/assets.php:50 includes/render.php:120
+#: includes/assets.php:50 includes/render.php:121
 msgid "Tümünü Aç"
 msgstr "Expand all"
 
@@ -389,6 +413,10 @@ msgstr "E.g. CONCERTS AND TOURING"
 #: includes/admin/view-items.php:56
 msgid "Örn: Konser biletlerini nereden alabiliriz?"
 msgstr "E.g. Where can we buy concert tickets?"
+
+#: includes/admin/view-settings.php:94
+msgid "İletişim sayfası adresi"
+msgstr "Contact page URL"
 
 #: includes/admin/page.php:80
 msgid "İçe / Dışa Aktar (JSON)"

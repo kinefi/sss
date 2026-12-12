@@ -263,3 +263,34 @@
 		font-size: 0.98rem;
 	}
 }
+
+.kinefi-sss-contact {
+	margin-top: 2rem;
+	padding: 1.5rem;
+	border: 1px solid var(--kinefi-sss-border);
+	border-radius: 12px;
+	background: var(--kinefi-sss-cat-bg);
+	text-align: center;
+}
+
+.kinefi-sss-contact-title {
+	margin: 0 0 0.75rem;
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+.kinefi-sss-contact-link {
+	display: inline-block;
+	padding: 0.6rem 1.25rem;
+	border-radius: 999px;
+	background: var(--kinefi-sss-accent);
+	color: #fff;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.kinefi-sss-contact-link:hover,
+.kinefi-sss-contact-link:focus-visible {
+	opacity: 0.88;
+	color: #fff;
+}

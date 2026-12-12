@@ -51,6 +51,7 @@ function kinefi_sss_render_faq( array $atts = array() ): string {
 		foreach ( $sections as $section ) {
 			kinefi_sss_render_section( $wrapper_id, $section['category'], $section['items'], '' === $category );
 		}
+		kinefi_sss_render_contact( $settings );
 		?>
 	</div>
 	<?php
@@ -122,6 +123,29 @@ function kinefi_sss_render_toolbar( string $wrapper_id, bool $show_search, bool 
 			</div>
 		<?php endif; ?>
 	</div>
+	<?php
+}
+
+/**
+ * Listenin altındaki "Başka sorunuz mu var?" kutusu. Bağlantı adresi boşsa çizilmez.
+ *
+ * @param array<string, mixed> $settings Eklenti ayarları.
+ */
+function kinefi_sss_render_contact( array $settings ): void {
+	$url = (string) $settings['contact_url'];
+	if ( '' === $url ) {
+		return;
+	}
+
+	$defaults = kinefi_sss_default_settings();
+	// Kayıtlı varsayılan metinler, site diline göre çevrilir.
+	$title  = $defaults['contact_title'] === $settings['contact_title'] ? __( 'Başka sorunuz mu var?', 'kinefi-sss' ) : (string) $settings['contact_title'];
+	$button = $defaults['contact_button'] === $settings['contact_button'] ? __( 'Bize Ulaşın', 'kinefi-sss' ) : (string) $settings['contact_button'];
+	?>
+	<aside class="kinefi-sss-contact">
+		<p class="kinefi-sss-contact-title"><?php echo esc_html( $title ); ?></p>
+		<a class="kinefi-sss-contact-link" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $button ); ?></a>
+	</aside>
 	<?php
 }
 

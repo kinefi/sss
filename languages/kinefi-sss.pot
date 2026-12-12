@@ -25,7 +25,7 @@ msgstr ""
 msgid "Aramanızla eşleşen bir soru bulunamadı."
 msgstr ""
 
-#: includes/render.php:111
+#: includes/render.php:112
 msgid "Aramayı temizle"
 msgstr ""
 
@@ -33,8 +33,16 @@ msgstr ""
 msgid "Arka Plan"
 msgstr ""
 
-#: includes/admin/view-settings.php:103
+#: includes/admin/view-settings.php:112
 msgid "Ayarları Kaydet"
+msgstr ""
+
+#: includes/admin/view-settings.php:92
+msgid "Başka Sorunuz Var Mı? Bağlantısı"
+msgstr ""
+
+#: includes/render.php:142
+msgid "Başka sorunuz mu var?"
 msgstr ""
 
 #: includes/admin/view-categories.php:121
@@ -43,6 +51,10 @@ msgstr ""
 
 #: includes/admin/view-settings.php:51
 msgid "Bir soru açıldığında diğer açık soruyu otomatik kapat"
+msgstr ""
+
+#: includes/render.php:143
+msgid "Bize Ulaşın"
 msgstr ""
 
 #: includes/admin/view-categories.php:66
@@ -141,11 +153,15 @@ msgstr ""
 msgid "Düzenle"
 msgstr ""
 
+#: includes/admin/view-settings.php:96
+msgid "Düğme yazısı"
+msgstr ""
+
 #: includes/admin/view-import-export.php:17
 msgid "Dışa Aktar (Yedek Al)"
 msgstr ""
 
-#: includes/admin/view-settings.php:96
+#: includes/admin/view-settings.php:105
 msgid "Eklenti tamamen silindiğinde tüm SSS kayıtlarını veritabanından temizle"
 msgstr ""
 
@@ -189,7 +205,7 @@ msgstr ""
 msgid "JSON Verisini İçe Aktar"
 msgstr ""
 
-#: includes/admin/view-settings.php:92
+#: includes/admin/view-settings.php:101
 msgid "Kaldırma İşlemi"
 msgstr ""
 
@@ -209,6 +225,14 @@ msgstr ""
 msgid "Kayıtlı Sorular"
 msgstr ""
 
+#: includes/admin/view-settings.php:95
+msgid "Kutu başlığı"
+msgstr ""
+
+#: includes/admin/view-settings.php:97
+msgid "Listenin altında iletişim sayfasına bağlantı veren bir kutu gösterir. Adres boşsa kutu görünmez."
+msgstr ""
+
 #: includes/admin/menu.php:38
 msgid "Lütfen bir cevap yazın."
 msgstr ""
@@ -225,7 +249,7 @@ msgstr ""
 msgid "Merak Edilenler (SSS)"
 msgstr ""
 
-#: includes/render.php:94
+#: includes/render.php:95
 msgid "Merak ettiklerinizi arayın..."
 msgstr ""
 
@@ -285,7 +309,7 @@ msgstr ""
 msgid "Sorular & Cevaplar"
 msgstr ""
 
-#: includes/render.php:101
+#: includes/render.php:102
 msgid "Sorularda ara"
 msgstr ""
 
@@ -325,7 +349,7 @@ msgstr ""
 msgid "Tüm soruları tek tıkla açıp kapatma düğmesini göster"
 msgstr ""
 
-#: includes/assets.php:50 includes/render.php:120
+#: includes/assets.php:50 includes/render.php:121
 msgid "Tümünü Aç"
 msgstr ""
 
@@ -388,6 +412,10 @@ msgstr ""
 
 #: includes/admin/view-items.php:56
 msgid "Örn: Konser biletlerini nereden alabiliriz?"
+msgstr ""
+
+#: includes/admin/view-settings.php:94
+msgid "İletişim sayfası adresi"
 msgstr ""
 
 #: includes/admin/page.php:80

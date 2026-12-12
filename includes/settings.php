@@ -24,6 +24,9 @@ function kinefi_sss_default_settings(): array {
 		'category_bg_color'   => '#f7f5f0',
 		'border_color'        => '#e2dfd7',
 		'search_placeholder'  => 'Merak ettiklerinizi arayın...',
+		'contact_url'         => '',
+		'contact_title'       => 'Başka sorunuz mu var?',
+		'contact_button'      => 'Bize Ulaşın',
 		'delete_on_uninstall' => false,
 	);
 }
@@ -62,6 +65,9 @@ function kinefi_sss_sanitize_settings( array $input ): array {
 		$placeholder = $defaults['search_placeholder'];
 	}
 
+	$contact_title  = sanitize_text_field( (string) ( $input['contact_title'] ?? '' ) );
+	$contact_button = sanitize_text_field( (string) ( $input['contact_button'] ?? '' ) );
+
 	return array(
 		'enable_search'       => ! empty( $input['enable_search'] ),
 		'enable_expand_all'   => ! empty( $input['enable_expand_all'] ),
@@ -72,6 +78,9 @@ function kinefi_sss_sanitize_settings( array $input ): array {
 		'category_bg_color'   => $category_bg_color ? $category_bg_color : $defaults['category_bg_color'],
 		'border_color'        => $border_color ? $border_color : $defaults['border_color'],
 		'search_placeholder'  => mb_substr( $placeholder, 0, 120 ),
+		'contact_url'         => esc_url_raw( trim( (string) ( $input['contact_url'] ?? '' ) ) ),
+		'contact_title'       => mb_substr( '' !== $contact_title ? $contact_title : $defaults['contact_title'], 0, 120 ),
+		'contact_button'      => mb_substr( '' !== $contact_button ? $contact_button : $defaults['contact_button'], 0, 60 ),
 		'delete_on_uninstall' => ! empty( $input['delete_on_uninstall'] ),
 	);
 }
