@@ -16,6 +16,9 @@ foreach ( $kinefi_sss_site_ids as $kinefi_sss_site_id ) {
 		switch_to_blog( (int) $kinefi_sss_site_id );
 	}
 
+	// Güncelleme önbelleği ayardan bağımsız olarak her zaman silinir.
+	delete_transient( 'kinefi_sss_update_release' );
+
 	$kinefi_sss_settings = get_option( 'kinefi_sss_settings', array() );
 
 	if ( is_array( $kinefi_sss_settings ) && ! empty( $kinefi_sss_settings['delete_on_uninstall'] ) ) {

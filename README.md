@@ -16,7 +16,12 @@ A database-backed WordPress 7.0+ plugin by **kinefi** (`https://github.com/kinef
 - **Live In-Page Search & Expand/Collapse All:** Instant Turkish-aware (`İ/i`, `Ş/ş`) search across questions and answers with live match counter and bulk open/close toggle.
 - **Gutenberg Block (`kinefi-sss/liste`):** Insert the FAQ list anywhere in the block editor with sidebar controls for section filtering, search bar visibility, and bulk expand/collapse toggle.
 - **Automatic `FAQPage` JSON-LD:** Outputs `schema.org/FAQPage` structured data for the questions shown on a single post or page. Google no longer shows FAQ rich results (since May 2026); the data only helps machines understand the page.
+- **Update notices:** WordPress offers new GitHub releases on the Plugins screen (see [Updates](#updates)).
 - **Contact box:** optional "Have another question?" box below the list that links to your contact page (set the URL in the settings).
+
+## Updates
+
+Once a day the plugin asks GitHub for the latest release of `kinefi/sss`. If it is newer than the installed version, WordPress shows the usual update notice on the **Plugins** screen and you update with one click; nothing is installed automatically. Only the release's `kinefi-sss-X.Y.Z.zip` asset from this repository is accepted. The request sends the plugin version and the site address in the User-Agent header and nothing else. **Settings → Check for updates now** checks immediately. To publish an update: raise the version, add a CHANGELOG entry, then `git tag vX.Y.Z && git push origin vX.Y.Z` (the release workflow builds the zip).
 
 ## Development & Tests
 

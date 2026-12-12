@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-foreach ( array( 'save_item', 'delete_item', 'save_category', 'delete_category', 'save_settings', 'import_json' ) as $kinefi_sss_action ) {
+foreach ( array( 'save_item', 'delete_item', 'save_category', 'delete_category', 'save_settings', 'import_json', 'check_update' ) as $kinefi_sss_action ) {
 	add_action( 'admin_post_kinefi_sss_' . $kinefi_sss_action, 'kinefi_sss_handle_' . $kinefi_sss_action );
 }
 
@@ -146,4 +146,10 @@ function kinefi_sss_handle_import_json(): void {
 		kinefi_sss_redirect( 'import_export', 'imported_partial', array( 'skipped' => $import['skipped'] ) );
 	}
 	kinefi_sss_redirect( 'import_export', 'imported' );
+}
+
+function kinefi_sss_handle_check_update(): void {
+	kinefi_sss_guard( 'check_update' );
+
+	kinefi_sss_redirect( 'settings', 'update_' . kinefi_sss_check_for_update_now() );
 }

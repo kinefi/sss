@@ -112,6 +112,36 @@ function kinefi_sss_view_settings( array $settings ): void {
 				<button type="submit" class="button button-primary"><?php esc_html_e( 'Ayarları Kaydet', 'kinefi-sss' ); ?></button>
 			</p>
 		</form>
+
+		<h2><?php esc_html_e( 'Güncellemeler', 'kinefi-sss' ); ?></h2>
+		<?php $update = kinefi_sss_get_cached_update(); ?>
+		<table class="widefat striped" style="max-width: 700px;">
+			<tbody>
+				<tr><td><?php esc_html_e( 'Kurulu sürüm', 'kinefi-sss' ); ?></td><td><?php echo esc_html( KINEFI_SSS_VERSION ); ?></td></tr>
+				<tr>
+					<td><?php esc_html_e( 'Durum', 'kinefi-sss' ); ?></td>
+					<td>
+						<?php if ( $update ) : ?>
+							<strong>
+								<?php
+								/* translators: %s: sürüm numarası. */
+								echo esc_html( sprintf( __( 'Yeni sürüm var: %s', 'kinefi-sss' ), $update['version'] ) );
+								?>
+							</strong>
+							— <a href="<?php echo esc_url( admin_url( 'plugins.php' ) ); ?>"><?php esc_html_e( 'Eklentiler sayfasında güncelle', 'kinefi-sss' ); ?></a>
+						<?php else : ?>
+							<?php esc_html_e( 'Bilinen yeni sürüm yok (denetim günde bir kez yapılır).', 'kinefi-sss' ); ?>
+						<?php endif; ?>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top: 8px;">
+			<?php wp_nonce_field( 'kinefi_sss_admin_check_update' ); ?>
+			<input type="hidden" name="action" value="kinefi_sss_check_update" />
+			<button type="submit" class="button"><?php esc_html_e( 'Güncellemeyi şimdi denetle', 'kinefi-sss' ); ?></button>
+			<span class="description"><?php esc_html_e( 'GitHub\'daki son sürüme bakar; güncelleme kendiliğinden kurulmaz.', 'kinefi-sss' ); ?></span>
+		</form>
 	</div>
 	<?php
 }

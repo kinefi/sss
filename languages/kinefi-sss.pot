@@ -49,6 +49,10 @@ msgstr ""
 msgid "Başlık & Bölüm Slug"
 msgstr ""
 
+#: includes/admin/view-settings.php:133
+msgid "Bilinen yeni sürüm yok (denetim günde bir kez yapılır)."
+msgstr ""
+
 #: includes/admin/view-settings.php:51
 msgid "Bir soru açıldığında diğer açık soruyu otomatik kapat"
 msgstr ""
@@ -113,7 +117,7 @@ msgstr ""
 msgid "Bölüm başlığının altında görünecek kısa açıklama..."
 msgstr ""
 
-#: includes/admin/page.php:78
+#: includes/admin/page.php:85
 msgid "Bölümler (Renk & Görsel)"
 msgstr ""
 
@@ -149,6 +153,10 @@ msgstr ""
 msgid "Doğrudan Soru Bağlantısı (#slug)"
 msgstr ""
 
+#: includes/admin/view-settings.php:122
+msgid "Durum"
+msgstr ""
+
 #: includes/admin/view-categories.php:151 includes/admin/view-items.php:135
 msgid "Düzenle"
 msgstr ""
@@ -161,8 +169,17 @@ msgstr ""
 msgid "Dışa Aktar (Yedek Al)"
 msgstr ""
 
+#: includes/admin/page.php:51
+#, php-format
+msgid "Eklenti güncel (sürüm %s)."
+msgstr ""
+
 #: includes/admin/view-settings.php:105
 msgid "Eklenti tamamen silindiğinde tüm SSS kayıtlarını veritabanından temizle"
+msgstr ""
+
+#: includes/admin/page.php:116 includes/admin/view-settings.php:131
+msgid "Eklentiler sayfasında güncelle"
 msgstr ""
 
 #: includes/admin/view-settings.php:65
@@ -177,6 +194,10 @@ msgstr ""
 msgid "Geçersiz JSON yapısı; mevcut veriler değiştirilmedi."
 msgstr ""
 
+#: includes/admin/view-settings.php:143
+msgid "GitHub'daki son sürüme bakar; güncelleme kendiliğinden kurulmaz."
+msgstr ""
+
 #: includes/admin/view-categories.php:120
 msgid "Görsel"
 msgstr ""
@@ -189,8 +210,20 @@ msgstr ""
 msgid "Görseli Kullan"
 msgstr ""
 
-#: includes/admin/page.php:79
+#: includes/admin/page.php:86
 msgid "Görünüm & Arama Ayarları"
+msgstr ""
+
+#: includes/admin/page.php:52
+msgid "Güncelleme denetlenemedi: GitHub'a ulaşılamadı veya yayınlanmış uygun bir sürüm bulunamadı. Biraz sonra tekrar deneyin."
+msgstr ""
+
+#: includes/admin/view-settings.php:116
+msgid "Güncellemeler"
+msgstr ""
+
+#: includes/admin/view-settings.php:142
+msgid "Güncellemeyi şimdi denetle"
 msgstr ""
 
 #: includes/admin/view-import-export.php:24
@@ -225,6 +258,10 @@ msgstr ""
 msgid "Kayıtlı Sorular"
 msgstr ""
 
+#: includes/admin/view-settings.php:120
+msgid "Kurulu sürüm"
+msgstr ""
+
 #: includes/admin/view-settings.php:95
 msgid "Kutu başlığı"
 msgstr ""
@@ -237,7 +274,7 @@ msgstr ""
 msgid "Lütfen bir cevap yazın."
 msgstr ""
 
-#: includes/admin/page.php:95
+#: includes/admin/page.php:102
 msgid "Merak Edilenler & Sıkça Sorulan Sorular"
 msgstr ""
 
@@ -281,7 +318,7 @@ msgstr ""
 msgid "Sayfa İçi Canlı Arama"
 msgstr ""
 
-#: includes/admin/page.php:97
+#: includes/admin/page.php:104
 msgid "Sayfanıza eklemek için blok düzenleyicide \"SSS & Merak Edilenler\" Gutenberg bloğunu ekleyebilirsiniz. Sağ kenar çubuğundan tek bir bölüm seçebilir veya arama/açma ayarlarını özelleştirebilirsiniz."
 msgstr ""
 
@@ -297,7 +334,7 @@ msgstr ""
 msgid "Soru açıldığında URL adresine #soru-adi ekle ve bağlantıyla gelindiğinde soruyu otomatik aç"
 msgstr ""
 
-#: includes/admin/page.php:77
+#: includes/admin/page.php:84
 msgid "Sorular & Cevaplar"
 msgstr ""
 
@@ -394,6 +431,16 @@ msgstr ""
 msgid "Yeni Soru-Cevap Ekle"
 msgstr ""
 
+#: includes/admin/page.php:114 includes/admin/view-settings.php:128
+#, php-format
+msgid "Yeni sürüm var: %s"
+msgstr ""
+
+#: includes/admin/page.php:49
+#, php-format
+msgid "Yeni sürüm var: %s. Eklentiler sayfasından güncelleyebilirsiniz."
+msgstr ""
+
 #: includes/admin/view-settings.php:86
 msgid "Çerçeve Rengi"
 msgstr ""
@@ -414,7 +461,7 @@ msgstr ""
 msgid "İletişim sayfası adresi"
 msgstr ""
 
-#: includes/admin/page.php:80
+#: includes/admin/page.php:87
 msgid "İçe / Dışa Aktar (JSON)"
 msgstr ""
 

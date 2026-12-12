@@ -49,6 +49,10 @@ msgstr "Have another question?"
 msgid "Başlık & Bölüm Slug"
 msgstr "Title & section slug"
 
+#: includes/admin/view-settings.php:133
+msgid "Bilinen yeni sürüm yok (denetim günde bir kez yapılır)."
+msgstr "No newer version known (checked once a day)."
+
 #: includes/admin/view-settings.php:51
 msgid "Bir soru açıldığında diğer açık soruyu otomatik kapat"
 msgstr "Close the open question when another one is opened"
@@ -113,7 +117,7 @@ msgstr "Section accent colour"
 msgid "Bölüm başlığının altında görünecek kısa açıklama..."
 msgstr "Short description shown below the section title..."
 
-#: includes/admin/page.php:78
+#: includes/admin/page.php:85
 msgid "Bölümler (Renk & Görsel)"
 msgstr "Sections (colour & image)"
 
@@ -149,6 +153,10 @@ msgstr "Changes saved."
 msgid "Doğrudan Soru Bağlantısı (#slug)"
 msgstr "Direct question links (#slug)"
 
+#: includes/admin/view-settings.php:122
+msgid "Durum"
+msgstr "Status"
+
 #: includes/admin/view-categories.php:151 includes/admin/view-items.php:135
 msgid "Düzenle"
 msgstr "Edit"
@@ -161,9 +169,18 @@ msgstr "Button label"
 msgid "Dışa Aktar (Yedek Al)"
 msgstr "Export (back up)"
 
+#: includes/admin/page.php:51
+#, php-format
+msgid "Eklenti güncel (sürüm %s)."
+msgstr "The plugin is up to date (version %s)."
+
 #: includes/admin/view-settings.php:105
 msgid "Eklenti tamamen silindiğinde tüm SSS kayıtlarını veritabanından temizle"
 msgstr "Remove all FAQ records from the database when the plugin is deleted"
+
+#: includes/admin/page.php:116 includes/admin/view-settings.php:131
+msgid "Eklentiler sayfasında güncelle"
+msgstr "Update on the Plugins page"
 
 #: includes/admin/view-settings.php:65
 msgid "FAQPage JSON-LD"
@@ -177,6 +194,10 @@ msgstr "Appearance and behaviour settings"
 msgid "Geçersiz JSON yapısı; mevcut veriler değiştirilmedi."
 msgstr "Invalid JSON structure; existing data was not changed."
 
+#: includes/admin/view-settings.php:143
+msgid "GitHub'daki son sürüme bakar; güncelleme kendiliğinden kurulmaz."
+msgstr "Looks at the latest GitHub release; nothing is installed automatically."
+
 #: includes/admin/view-categories.php:120
 msgid "Görsel"
 msgstr "Image"
@@ -189,9 +210,21 @@ msgstr "Remove image"
 msgid "Görseli Kullan"
 msgstr "Use image"
 
-#: includes/admin/page.php:79
+#: includes/admin/page.php:86
 msgid "Görünüm & Arama Ayarları"
 msgstr "Appearance & search settings"
+
+#: includes/admin/page.php:52
+msgid "Güncelleme denetlenemedi: GitHub'a ulaşılamadı veya yayınlanmış uygun bir sürüm bulunamadı. Biraz sonra tekrar deneyin."
+msgstr "Could not check for updates: GitHub is unreachable or no suitable release was found. Try again shortly."
+
+#: includes/admin/view-settings.php:116
+msgid "Güncellemeler"
+msgstr "Updates"
+
+#: includes/admin/view-settings.php:142
+msgid "Güncellemeyi şimdi denetle"
+msgstr "Check for updates now"
 
 #: includes/admin/view-import-export.php:24
 msgid "Hazırladığınız veya yedeklediğiniz JSON verisini yapıştırarak toplu olarak içeri aktarabilirsiniz. Mevcut verilerin üzerine yazılır."
@@ -225,6 +258,10 @@ msgstr "Record deleted."
 msgid "Kayıtlı Sorular"
 msgstr "Saved questions"
 
+#: includes/admin/view-settings.php:120
+msgid "Kurulu sürüm"
+msgstr "Installed version"
+
 #: includes/admin/view-settings.php:95
 msgid "Kutu başlığı"
 msgstr "Box title"
@@ -237,7 +274,7 @@ msgstr "Shows a box below the list that links to your contact page. Leave the UR
 msgid "Lütfen bir cevap yazın."
 msgstr "Please write an answer."
 
-#: includes/admin/page.php:95
+#: includes/admin/page.php:102
 msgid "Merak Edilenler & Sıkça Sorulan Sorular"
 msgstr "Frequently Asked Questions"
 
@@ -281,7 +318,7 @@ msgstr "Open when the page loads"
 msgid "Sayfa İçi Canlı Arama"
 msgstr "Live in-page search"
 
-#: includes/admin/page.php:97
+#: includes/admin/page.php:104
 msgid "Sayfanıza eklemek için blok düzenleyicide \"SSS & Merak Edilenler\" Gutenberg bloğunu ekleyebilirsiniz. Sağ kenar çubuğundan tek bir bölüm seçebilir veya arama/açma ayarlarını özelleştirebilirsiniz."
 msgstr "To add it to a page, insert the \"FAQ\" block in the block editor. In the sidebar you can pick a single section or adjust the search and expand settings."
 
@@ -297,7 +334,7 @@ msgstr "Question"
 msgid "Soru açıldığında URL adresine #soru-adi ekle ve bağlantıyla gelindiğinde soruyu otomatik aç"
 msgstr "Add #question-slug to the URL when a question is opened, and open it when visiting such a link"
 
-#: includes/admin/page.php:77
+#: includes/admin/page.php:84
 msgid "Sorular & Cevaplar"
 msgstr "Questions & answers"
 
@@ -394,6 +431,16 @@ msgstr "Add new section"
 msgid "Yeni Soru-Cevap Ekle"
 msgstr "Add new question"
 
+#: includes/admin/page.php:114 includes/admin/view-settings.php:128
+#, php-format
+msgid "Yeni sürüm var: %s"
+msgstr "New version available: %s"
+
+#: includes/admin/page.php:49
+#, php-format
+msgid "Yeni sürüm var: %s. Eklentiler sayfasından güncelleyebilirsiniz."
+msgstr "New version available: %s. You can update it on the Plugins page."
+
 #: includes/admin/view-settings.php:86
 msgid "Çerçeve Rengi"
 msgstr "Border colour"
@@ -414,7 +461,7 @@ msgstr "E.g. Where can we buy concert tickets?"
 msgid "İletişim sayfası adresi"
 msgstr "Contact page URL"
 
-#: includes/admin/page.php:80
+#: includes/admin/page.php:87
 msgid "İçe / Dışa Aktar (JSON)"
 msgstr "Import / export (JSON)"
 

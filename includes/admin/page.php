@@ -45,6 +45,11 @@ function kinefi_sss_render_notice( string $notice ): void {
 		'imported_partial' => sprintf( __( 'Veriler içe aktarıldı; eksik alanlı %d kayıt atlandı.', 'kinefi-sss' ), (int) kinefi_sss_query_arg( 'skipped' ) ),
 		'import_error'     => __( 'Geçersiz JSON yapısı; mevcut veriler değiştirilmedi.', 'kinefi-sss' ),
 		'missing_fields'   => __( 'Kaydedilmedi: zorunlu alanları doldurun.', 'kinefi-sss' ),
+		/* translators: %s: sürüm numarası. */
+		'update_available' => sprintf( __( 'Yeni sürüm var: %s. Eklentiler sayfasından güncelleyebilirsiniz.', 'kinefi-sss' ), (string) ( kinefi_sss_get_cached_update()['version'] ?? '' ) ),
+		/* translators: %s: sürüm numarası. */
+		'update_current'   => sprintf( __( 'Eklenti güncel (sürüm %s).', 'kinefi-sss' ), KINEFI_SSS_VERSION ),
+		'update_error'     => __( 'Güncelleme denetlenemedi: GitHub\'a ulaşılamadı veya yayınlanmış uygun bir sürüm bulunamadı. Biraz sonra tekrar deneyin.', 'kinefi-sss' ),
 	);
 
 	if ( ! isset( $messages[ $notice ] ) ) {
@@ -53,6 +58,8 @@ function kinefi_sss_render_notice( string $notice ): void {
 
 	$types = array(
 		'import_error'     => 'notice-error',
+		'update_error'     => 'notice-error',
+		'update_available' => 'notice-warning',
 		'missing_fields'   => 'notice-error',
 		'imported_partial' => 'notice-warning',
 	);
@@ -98,6 +105,17 @@ function kinefi_sss_render_admin_page(): void {
 		</p>
 
 		<?php kinefi_sss_render_notice( kinefi_sss_query_arg( 'notice' ) ); ?>
+
+		<?php $kinefi_sss_update = kinefi_sss_get_cached_update(); ?>
+		<?php if ( $kinefi_sss_update && 'settings' !== $active ) : ?>
+			<div class="notice notice-info"><p>
+				<?php
+				/* translators: %s: sürüm numarası. */
+				echo esc_html( sprintf( __( 'Yeni sürüm var: %s', 'kinefi-sss' ), $kinefi_sss_update['version'] ) );
+				?>
+				— <a href="<?php echo esc_url( admin_url( 'plugins.php' ) ); ?>"><?php esc_html_e( 'Eklentiler sayfasında güncelle', 'kinefi-sss' ); ?></a>
+			</p></div>
+		<?php endif; ?>
 
 		<nav class="nav-tab-wrapper">
 			<?php foreach ( $tabs as $tab => $label ) : ?>
