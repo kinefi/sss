@@ -10,8 +10,8 @@ add_action( 'admin_enqueue_scripts', 'kinefi_sss_enqueue_admin_assets' );
 
 function kinefi_sss_register_admin_menu(): void {
 	add_menu_page(
-		__( 'Merak Edilenler (SSS)', 'kinefi-sss' ),
-		__( 'Merak Edilenler', 'kinefi-sss' ),
+		__( 'Sıkça Sorulan Sorular', 'kinefi-sss' ),
+		__( 'Sıkça Sorulan Sorular', 'kinefi-sss' ),
 		'manage_options',
 		'kinefi-sss',
 		'kinefi_sss_render_admin_page',

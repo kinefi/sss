@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Answers consisting only of an image are accepted.
 
 ### Changed
+- Admin menu is now named "Sıkça Sorulan Sorular" (was "Merak Edilenler").
 - Block toggles follow the global settings until changed on that block.
 - Deleting a section now says where its questions will move.
 - `FAQPage` JSON-LD is printed in the footer, for the questions actually rendered.

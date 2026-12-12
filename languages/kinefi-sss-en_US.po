@@ -237,17 +237,9 @@ msgstr "Shows a box below the list that links to your contact page. Leave the UR
 msgid "Lütfen bir cevap yazın."
 msgstr "Please write an answer."
 
-#: includes/admin/menu.php:14
-msgid "Merak Edilenler"
-msgstr "FAQ"
-
 #: includes/admin/page.php:95
 msgid "Merak Edilenler & Sıkça Sorulan Sorular"
 msgstr "Frequently Asked Questions"
-
-#: includes/admin/menu.php:13
-msgid "Merak Edilenler (SSS)"
-msgstr "Frequently Asked Questions (FAQ)"
 
 #: includes/render.php:95
 msgid "Merak ettiklerinizi arayın..."
@@ -324,6 +316,10 @@ msgstr "Add question"
 #: includes/admin/view-items.php:90
 msgid "Soruyu Güncelle"
 msgstr "Update question"
+
+#: includes/admin/menu.php:13 includes/admin/menu.php:14
+msgid "Sıkça Sorulan Sorular"
+msgstr "Frequently Asked Questions"
 
 #: includes/admin/view-categories.php:119 includes/admin/view-items.php:107
 msgid "Sıra"
