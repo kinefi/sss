@@ -1,7 +1,7 @@
 name: Release
 
-# Publishes a GitHub release with an installable plugin zip whenever a version tag (v1.1.0, v1.2.0, ...) is pushed.
-#   git tag v1.1.0 && git push origin v1.1.0
+# Publishes a GitHub release with an installable plugin zip whenever a version tag (vX.Y.Z) is pushed.
+#   git tag vX.Y.Z && git push origin vX.Y.Z
 
 on:
   push:
